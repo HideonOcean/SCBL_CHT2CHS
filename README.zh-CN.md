@@ -29,6 +29,8 @@
 SCBL/
 ├─ README.md                 English
 ├─ README.zh-CN.md           本文件（简体中文）
+├─ fusionfix/               官方 release 备份 + 补丁版构建
+├─ guard/                   SCBLGuard.asi（日志 / 崩溃转储）
 ├─ docs/
 │  ├─ 文本清单.md            .cht 与字幕 UMD 的清单（表格）
 │  └─ 视频转换说明.txt
@@ -36,7 +38,6 @@ SCBL/
 │  ├─ build_font_gfx.py     思源黑体 → Scaleform GFx tag 1005
 │  ├─ font_metrics_report.py 原版 9 套字体参数报告
 │  ├─ check_font_coverage.py 思源对原版码位的覆盖率
-│  ├─ umd_io.py             UMD（EPCK + 线性归档）读写
 │  ├─ mp4_to_bik.py         MP4 → Bink 1
 │  ├─ bik_to_mp4.py         Bink → MP4
 │  └─ *.bat                 拖放入口

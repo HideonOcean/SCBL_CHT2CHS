@@ -32,6 +32,8 @@ It does **not** include the game, original UMD archives, fonts or video files.
 SCBL/
 ├─ README.md                 (this file, English)
 ├─ README.zh-CN.md           (Chinese)
+├─ fusionfix/               official release backup + patched build
+├─ guard/                   SCBLGuard.asi (log / crash dump)
 ├─ docs/
 │  ├─ 文本清单.md             text manifest (.cht + subtitle UMD tables)
 │  └─ 视频转换说明.txt         video conversion notes (Chinese)
@@ -39,7 +41,6 @@ SCBL/
 │  ├─ build_font_gfx.py      Source Han Sans → Scaleform GFx tag 1005
 │  ├─ font_metrics_report.py per-glyph metrics of the 9 original fonts
 │  ├─ check_font_coverage.py Source Han coverage of original code points
-│  ├─ umd_io.py              UMD (EPCK + linear archive) reader/writer
 │  ├─ mp4_to_bik.py          MP4 → Bink 1
 │  ├─ bik_to_mp4.py          Bink → MP4
 │  └─ *.bat                  drag-and-drop launchers
