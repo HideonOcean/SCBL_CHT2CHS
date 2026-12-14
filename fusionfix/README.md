@@ -14,18 +14,17 @@
 严格路径：
 
 ```
-<游戏>\src\SYSTEM\update\data\Localization\Maps\<UMD 名>\tempmapcht.xml
-<游戏>\src\SYSTEM\update\data\Localization\Maps\<UMD 名>\tempconversationcht.xml
+<游戏>\src\SYSTEM\update\Localization\Maps\<UMD 名>\tempmapcht.xml
+<游戏>\src\SYSTEM\update\Localization\Maps\<UMD 名>\tempconversationcht.xml
 ```
 
 - 只有 **归档名 + 条目名 + 文件存在** 三者同时命中才替换；
 - 任一不满足返回空，完全保持原加载逻辑；
 - 只处理 `tempmapcht.xml` / `tempconversationcht.xml`，不碰其他语言与文件；
-- 命中记录到 `update\data\Localization\Maps\hits.log`。
+- 命中记录到 `update\Localization\Maps\hits.log`。
 
-> 注意：Windows 的 NTFS 大小写不敏感，`update\Data`（FusionFix 自带）
-> 与 `update\data`（本补丁的 Maps）会合并为同一目录；
-> 在大小写敏感环境（Wine/ext4）下需要保留两份目录。
+> `update\Localization\Maps` 与界面文本 `update\Localization\Loc_*.cht` 同级，
+> 不再与 FusionFix 自带的 `update\Data` 目录发生大小写合并。
 
 ## 目录
 

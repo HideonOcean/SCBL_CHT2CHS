@@ -65,7 +65,7 @@ data\SplinterCellBlacklist.FusionFix\src\system\scripts\SplinterCellBlacklist.Fu
 | 项 | 值 |
 | --- | --- |
 | 大小 | 1,483,264 B |
-| SHA-256 | `72a1c9e23f64c116…`（见 SHA256SUMS.txt） |
+| SHA-256 | `dfa387edf71a3552…`（见 SHA256SUMS.txt） |
 | 架构 | PE32 / x86 |
 
 > 官方 ASI 5,195,600 B 多出的部分是内嵌的 zlib 压缩 PDB；本构建没有 PDB，
@@ -83,7 +83,7 @@ python script\build_loose_maps.py --umd-dir <已转换 UMD 目录> --out temp\bu
 
 ## 7. 行为
 
-- 仅 `update\data\Localization\Maps\<map>\{tempmapcht,tempconversationcht}.xml`；
+- 仅 `update\Localization\Maps\<map>\{tempmapcht,tempconversationcht}.xml`；
 - 归档名去 `.umd` 后与目录名比较（大小写不敏感）；
 - 命中写 `hits.log`（归档 + 条目，最多 2000 行）；
 - 未命中返回空，完全回退原逻辑。

@@ -1,5 +1,5 @@
 diff --git a/source/SplinterCellBlacklist.FusionFix/FileManager.ixx b/source/SplinterCellBlacklist.FusionFix/FileManager.ixx
-index 41b885b..6919e75 100644
+index 41b885b..2654783 100644
 --- a/source/SplinterCellBlacklist.FusionFix/FileManager.ixx
 +++ b/source/SplinterCellBlacklist.FusionFix/FileManager.ixx
 @@ -1,6 +1,7 @@
@@ -22,7 +22,7 @@ index 41b885b..6919e75 100644
          return true;
      }
  
-+    // 按关卡松散：update\data\Localization\Maps\<map>\<entry>
++    // 按关卡松散：update\Localization\Maps\<map>\<entry>
 +    // 归档名、条目名、文件存在三者同时命中才替换，否则保持原加载逻辑。
 +    const std::string* LooseEntry(void* fileManager, const char* path)
 +    {
@@ -48,7 +48,7 @@ index 41b885b..6919e75 100644
 +            std::lock_guard lock(logMutex);
 +            if (logged.insert(relative).second && logged.size() <= 2000)
 +            {
-+                std::ofstream log(FileLoader::exePath / "update" / "data" / "Localization" /
++                std::ofstream log(FileLoader::exePath / "update" / "Localization" /
 +                                  "Maps" / "hits.log", std::ios::app);
 +                log << archive << '\t' << path << '\n';
 +            }
@@ -94,14 +94,14 @@ index 41b885b..6919e75 100644
          return shFileTime.fastcall<int32_t>(fileManager, edx, path, a3);
 diff --git a/source/SplinterCellBlacklist.FusionFix/LooseMaps.hpp b/source/SplinterCellBlacklist.FusionFix/LooseMaps.hpp
 new file mode 100644
-index 0000000..23013ff
+index 0000000..c5f14f0
 --- /dev/null
 +++ b/source/SplinterCellBlacklist.FusionFix/LooseMaps.hpp
 @@ -0,0 +1,98 @@
-+// 按关卡松散的 cht 字幕查找（严格路径 update\data\Localization\Maps）
++// 按关卡松散的 cht 字幕查找（严格路径 update\Localization\Maps）
 +//
-+//   <exe>\update\data\Localization\Maps\<map>\tempmapcht.xml
-+//   <exe>\update\data\Localization\Maps\<map>\tempconversationcht.xml
++//   <exe>\update\Localization\Maps\<map>\tempmapcht.xml
++//   <exe>\update\Localization\Maps\<map>\tempconversationcht.xml
 +//
 +// <map> 是资源 UMD 的文件名（可带或不带 .umd 后缀）。
 +// 只有“归档名 + 条目名 + 文件存在”同时命中才返回路径；否则返回空，
@@ -148,9 +148,9 @@ index 0000000..23013ff
 +    {
 +    public:
 +        explicit Resolver(std::filesystem::path exePath)
-+            : root_(std::move(exePath) / "update" / "data" / "Localization" / "Maps") {}
++            : root_(std::move(exePath) / "update" / "Localization" / "Maps") {}
 +
-+        // 命中返回相对 exe 目录的路径（update\data\Localization\Maps\<dir>\<entry>）
++        // 命中返回相对 exe 目录的路径（update\Localization\Maps\<dir>\<entry>）
 +        std::string Resolve(const std::string& archivePath, const char* entry) const
 +        {
 +            if (!IsSubtitleEntry(entry))
@@ -166,7 +166,7 @@ index 0000000..23013ff
 +            const auto file = root_ / it->second / entry;
 +            if (!std::filesystem::is_regular_file(file, ec) || ec)
 +                return {};
-+            return "update\\data\\Localization\\Maps\\" + it->second + "\\" + entry;
++            return "update\\Localization\\Maps\\" + it->second + "\\" + entry;
 +        }
 +
 +        const std::filesystem::path& root() const { return root_; }

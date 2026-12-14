@@ -1,7 +1,7 @@
-// 按关卡松散的 cht 字幕查找（严格路径 update\data\Localization\Maps）
+// 按关卡松散的 cht 字幕查找（严格路径 update\Localization\Maps）
 //
-//   <exe>\update\data\Localization\Maps\<map>\tempmapcht.xml
-//   <exe>\update\data\Localization\Maps\<map>\tempconversationcht.xml
+//   <exe>\update\Localization\Maps\<map>\tempmapcht.xml
+//   <exe>\update\Localization\Maps\<map>\tempconversationcht.xml
 //
 // <map> 是资源 UMD 的文件名（可带或不带 .umd 后缀）。
 // 只有“归档名 + 条目名 + 文件存在”同时命中才返回路径；否则返回空，
@@ -48,9 +48,9 @@ namespace loose_maps
     {
     public:
         explicit Resolver(std::filesystem::path exePath)
-            : root_(std::move(exePath) / "update" / "data" / "Localization" / "Maps") {}
+            : root_(std::move(exePath) / "update" / "Localization" / "Maps") {}
 
-        // 命中返回相对 exe 目录的路径（update\data\Localization\Maps\<dir>\<entry>）
+        // 命中返回相对 exe 目录的路径（update\Localization\Maps\<dir>\<entry>）
         std::string Resolve(const std::string& archivePath, const char* entry) const
         {
             if (!IsSubtitleEntry(entry))
@@ -66,7 +66,7 @@ namespace loose_maps
             const auto file = root_ / it->second / entry;
             if (!std::filesystem::is_regular_file(file, ec) || ec)
                 return {};
-            return "update\\data\\Localization\\Maps\\" + it->second + "\\" + entry;
+            return "update\\Localization\\Maps\\" + it->second + "\\" + entry;
         }
 
         const std::filesystem::path& root() const { return root_; }
