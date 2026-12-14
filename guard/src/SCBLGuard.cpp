@@ -204,7 +204,7 @@ static void AppendHitsTail(FILE* f)
 {
     char path[MAX_PATH];
     _snprintf_s(path, sizeof(path), _TRUNCATE,
-                "%s\\update\\Localization\\Maps\\hits.log", g_exeDirA);
+                "%s\\update\\Localization\\Subtitles\\hits.log", g_exeDirA);
     FILE* h = nullptr;
     if (fopen_s(&h, path, "rb") != 0 || !h)
         return;

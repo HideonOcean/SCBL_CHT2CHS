@@ -37,7 +37,7 @@ scripts\SCBLGuard\dump\
 - `SetUnhandledExceptionFilter` 链式接管：先写自己的转储，再把异常交还上一个；
 - dbghelp 在 `InitializeASI`（正常上下文）里加载；
 - busy 标志 + `__try/__except` 防递归；
-- 启动日志会尝试读取 `update\Localization\Maps\hits.log` 的尾部写入崩溃报告。
+- 启动日志会尝试读取 `update\Localization\Subtitles\hits.log` 的尾部写入崩溃报告。
 
 ## 可选配置（SCBLGuard.ini）
 

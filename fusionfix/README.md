@@ -14,16 +14,16 @@
 严格路径：
 
 ```
-<游戏>\src\SYSTEM\update\Localization\Maps\<UMD 名>\tempmapcht.xml
-<游戏>\src\SYSTEM\update\Localization\Maps\<UMD 名>\tempconversationcht.xml
+<游戏>\src\SYSTEM\update\Localization\Subtitles\<UMD 名>\tempmapcht.xml
+<游戏>\src\SYSTEM\update\Localization\Subtitles\<UMD 名>\tempconversationcht.xml
 ```
 
 - 只有 **归档名 + 条目名 + 文件存在** 三者同时命中才替换；
 - 任一不满足返回空，完全保持原加载逻辑；
 - 只处理 `tempmapcht.xml` / `tempconversationcht.xml`，不碰其他语言与文件；
-- 命中记录到 `update\Localization\Maps\hits.log`。
+- 命中记录到 `update\Localization\Subtitles\hits.log`。
 
-> `update\Localization\Maps` 与界面文本 `update\Localization\Loc_*.cht` 同级，
+> `update\Localization\Subtitles` 与界面文本 `update\Localization\Loc_*.cht` 同级，
 > 不再与 FusionFix 自带的 `update\Data` 目录发生大小写合并。
 
 ## 目录
