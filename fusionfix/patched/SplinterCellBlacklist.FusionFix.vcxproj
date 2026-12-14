@@ -1,0 +1,197 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{3895B2B4-A478-C1F4-AD7B-EF3019DE8745}</ProjectGuid>
+    <IgnoreWarnCompileDuplicatedFilename>true</IgnoreWarnCompileDuplicatedFilename>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>SplinterCellBlacklist.FusionFix</RootNamespace>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <LinkIncremental>false</LinkIncremental>
+    <OutDir>$(ProjectDir)..\data\SplinterCellBlacklist.FusionFix\src\system\scripts\</OutDir>
+    <IntDir>$(ProjectDir)obj\Win32\Release\SplinterCellBlacklist.FusionFix\</IntDir>
+    <TargetName>SplinterCellBlacklist.FusionFix</TargetName>
+    <TargetExt>.asi</TargetExt>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <LinkIncremental>true</LinkIncremental>
+    <OutDir>$(ProjectDir)..\data\SplinterCellBlacklist.FusionFix\src\system\scripts\</OutDir>
+    <IntDir>$(ProjectDir)obj\Win32\Debug\SplinterCellBlacklist.FusionFix\</IntDir>
+    <TargetName>SplinterCellBlacklist.FusionFix</TargetName>
+    <TargetExt>.asi</TargetExt>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>rsc_CompanyName="ThirteenAG";rsc_LegalCopyright="MIT License";rsc_InternalName="SplinterCellBlacklist.FusionFix";rsc_ProductName="SplinterCellBlacklist.FusionFix";rsc_OriginalFilename="SplinterCellBlacklist.FusionFix.asi";rsc_FileDescription="https://thirteenag.github.io/wfp";rsc_UpdateUrl="https://github.com/ThirteenAG/WidescreenFixesPack";rsc_FileVersion_MAJOR=14;rsc_FileVersion_MINOR=12;rsc_FileVersion_BUILD=2026;rsc_FileVersion_REVISION=2028;rsc_FileVersion="14.12.2026";rsc_ProductVersion="14.12.2026.2028-9807c6b";rsc_GitSHA1="9807c6b";rsc_GitSHA1W=L"9807c6b";NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>..\external\injector\minhook\include;..\external\injector\utility;..\external\injector\safetyhook\include;..\external\injector\zydis;..\external\hooking;..\external\injector\include;..\external\inireader;..\external\spdlog\include;..\external\filewatch;..\external\modutils;..\includes;..\includes\LED;..\external\minidx9\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <Optimization>Full</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <MinimalRebuild>false</MinimalRebuild>
+      <StringPooling>true</StringPooling>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <AdditionalOptions>/Zc:__cplusplus /utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <ExternalWarningLevel>Level3</ExternalWarningLevel>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>rsc_CompanyName=\"ThirteenAG\";rsc_LegalCopyright=\"MIT License\";rsc_InternalName=\"SplinterCellBlacklist.FusionFix\";rsc_ProductName=\"SplinterCellBlacklist.FusionFix\";rsc_OriginalFilename=\"SplinterCellBlacklist.FusionFix.asi\";rsc_FileDescription=\"https://thirteenag.github.io/wfp\";rsc_UpdateUrl=\"https://github.com/ThirteenAG/WidescreenFixesPack\";rsc_FileVersion_MAJOR=14;rsc_FileVersion_MINOR=12;rsc_FileVersion_BUILD=2026;rsc_FileVersion_REVISION=2028;rsc_FileVersion=\"14.12.2026\";rsc_ProductVersion=\"14.12.2026.2028-9807c6b\";rsc_GitSHA1=\"9807c6b\";rsc_GitSHA1W=L\"9807c6b\";NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>..\external\injector\minhook\include;..\external\injector\utility;..\external\injector\safetyhook\include;..\external\injector\zydis;..\external\hooking;..\external\injector\include;..\external\inireader;..\external\spdlog\include;..\external\filewatch;..\external\modutils;..\includes;..\includes\LED;..\external\minidx9\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <AdditionalLibraryDirectories>..\includes\LED;..\external\minidx9\Lib\x86;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <ImportLibrary>..\data\SplinterCellBlacklist.FusionFix\src\system\scripts\SplinterCellBlacklist.FusionFix.lib</ImportLibrary>
+    </Link>
+    <ProjectReference>
+    </ProjectReference>
+    <BuildLog>
+      <Path>log\$(ProjectName).log</Path>
+    </BuildLog>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>rsc_CompanyName="ThirteenAG";rsc_LegalCopyright="MIT License";rsc_InternalName="SplinterCellBlacklist.FusionFix";rsc_ProductName="SplinterCellBlacklist.FusionFix";rsc_OriginalFilename="SplinterCellBlacklist.FusionFix.asi";rsc_FileDescription="https://thirteenag.github.io/wfp";rsc_UpdateUrl="https://github.com/ThirteenAG/WidescreenFixesPack";rsc_FileVersion_MAJOR=14;rsc_FileVersion_MINOR=12;rsc_FileVersion_BUILD=2026;rsc_FileVersion_REVISION=2028;rsc_FileVersion="14.12.2026";rsc_ProductVersion="14.12.2026.2028-9807c6b";rsc_GitSHA1="9807c6b";rsc_GitSHA1W=L"9807c6b";DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>..\external\injector\minhook\include;..\external\injector\utility;..\external\injector\safetyhook\include;..\external\injector\zydis;..\external\hooking;..\external\injector\include;..\external\inireader;..\external\spdlog\include;..\external\filewatch;..\external\modutils;..\includes;..\includes\LED;..\external\minidx9\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
+      <Optimization>Disabled</Optimization>
+      <MinimalRebuild>false</MinimalRebuild>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <AdditionalOptions>/Zc:__cplusplus /utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <ExternalWarningLevel>Level3</ExternalWarningLevel>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>rsc_CompanyName=\"ThirteenAG\";rsc_LegalCopyright=\"MIT License\";rsc_InternalName=\"SplinterCellBlacklist.FusionFix\";rsc_ProductName=\"SplinterCellBlacklist.FusionFix\";rsc_OriginalFilename=\"SplinterCellBlacklist.FusionFix.asi\";rsc_FileDescription=\"https://thirteenag.github.io/wfp\";rsc_UpdateUrl=\"https://github.com/ThirteenAG/WidescreenFixesPack\";rsc_FileVersion_MAJOR=14;rsc_FileVersion_MINOR=12;rsc_FileVersion_BUILD=2026;rsc_FileVersion_REVISION=2028;rsc_FileVersion=\"14.12.2026\";rsc_ProductVersion=\"14.12.2026.2028-9807c6b\";rsc_GitSHA1=\"9807c6b\";rsc_GitSHA1W=L\"9807c6b\";DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>..\external\injector\minhook\include;..\external\injector\utility;..\external\injector\safetyhook\include;..\external\injector\zydis;..\external\hooking;..\external\injector\include;..\external\inireader;..\external\spdlog\include;..\external\filewatch;..\external\modutils;..\includes;..\includes\LED;..\external\minidx9\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>..\includes\LED;..\external\minidx9\Lib\x86;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <ImportLibrary>..\data\SplinterCellBlacklist.FusionFix\src\system\scripts\SplinterCellBlacklist.FusionFix.lib</ImportLibrary>
+    </Link>
+    <ProjectReference>
+    </ProjectReference>
+    <BuildLog>
+      <Path>log\$(ProjectName).log</Path>
+    </BuildLog>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="..\external\hooking\Hooking.Patterns.h" />
+    <ClInclude Include="..\external\injector\minhook\include\MinHook.h" />
+    <ClInclude Include="..\external\injector\minhook\src\buffer.h" />
+    <ClInclude Include="..\external\injector\minhook\src\hde\hde32.h" />
+    <ClInclude Include="..\external\injector\minhook\src\hde\hde64.h" />
+    <ClInclude Include="..\external\injector\minhook\src\hde\pstdint.h" />
+    <ClInclude Include="..\external\injector\minhook\src\hde\table32.h" />
+    <ClInclude Include="..\external\injector\minhook\src\hde\table64.h" />
+    <ClInclude Include="..\external\injector\minhook\src\trampoline.h" />
+    <ClInclude Include="..\external\injector\safetyhook\include\safetyhook.hpp" />
+    <ClInclude Include="..\external\injector\safetyhook\include\safetyhook\allocator.hpp" />
+    <ClInclude Include="..\external\injector\safetyhook\include\safetyhook\common.hpp" />
+    <ClInclude Include="..\external\injector\safetyhook\include\safetyhook\context.hpp" />
+    <ClInclude Include="..\external\injector\safetyhook\include\safetyhook\easy.hpp" />
+    <ClInclude Include="..\external\injector\safetyhook\include\safetyhook\inline_hook.hpp" />
+    <ClInclude Include="..\external\injector\safetyhook\include\safetyhook\mid_hook.hpp" />
+    <ClInclude Include="..\external\injector\safetyhook\include\safetyhook\os.hpp" />
+    <ClInclude Include="..\external\injector\safetyhook\include\safetyhook\utility.hpp" />
+    <ClInclude Include="..\external\injector\safetyhook\include\safetyhook\vmt_hook.hpp" />
+    <ClInclude Include="..\external\injector\utility\FunctionHookMinHook.hpp" />
+    <ClInclude Include="..\external\injector\zydis\Zydis.h" />
+    <ClInclude Include="..\includes\stdafx.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\external\hooking\Hooking.Patterns.cpp" />
+    <ClCompile Include="..\external\injector\minhook\src\buffer.c" />
+    <ClCompile Include="..\external\injector\minhook\src\hde\hde32.c" />
+    <ClCompile Include="..\external\injector\minhook\src\hde\hde64.c" />
+    <ClCompile Include="..\external\injector\minhook\src\hook.c" />
+    <ClCompile Include="..\external\injector\minhook\src\trampoline.c" />
+    <ClCompile Include="..\external\injector\safetyhook\src\allocator.cpp" />
+    <ClCompile Include="..\external\injector\safetyhook\src\easy.cpp" />
+    <ClCompile Include="..\external\injector\safetyhook\src\inline_hook.cpp" />
+    <ClCompile Include="..\external\injector\safetyhook\src\mid_hook.cpp" />
+    <ClCompile Include="..\external\injector\safetyhook\src\os.linux.cpp" />
+    <ClCompile Include="..\external\injector\safetyhook\src\os.windows.cpp" />
+    <ClCompile Include="..\external\injector\safetyhook\src\utility.cpp" />
+    <ClCompile Include="..\external\injector\safetyhook\src\vmt_hook.cpp" />
+    <ClCompile Include="..\external\injector\utility\FunctionHookMinHook.cpp" />
+    <ClCompile Include="..\external\injector\zydis\Zydis.c" />
+    <ClCompile Include="..\includes\stdafx.cpp" />
+    <ClCompile Include="..\source\SplinterCellBlacklist.FusionFix\ComVars.ixx" />
+    <ClCompile Include="..\source\SplinterCellBlacklist.FusionFix\FileManager.ixx" />
+    <ClCompile Include="..\source\SplinterCellBlacklist.FusionFix\FrameLimit.ixx" />
+    <ClCompile Include="..\source\SplinterCellBlacklist.FusionFix\LED.ixx" />
+    <ClCompile Include="..\source\SplinterCellBlacklist.FusionFix\Missions.ixx" />
+    <ClCompile Include="..\source\SplinterCellBlacklist.FusionFix\Mouse.ixx" />
+    <ClCompile Include="..\source\SplinterCellBlacklist.FusionFix\Splitscreen.ixx" />
+    <ClCompile Include="..\source\SplinterCellBlacklist.FusionFix\Startup.ixx" />
+    <ClCompile Include="..\source\SplinterCellBlacklist.FusionFix\Unlocks.ixx" />
+    <ClCompile Include="..\source\SplinterCellBlacklist.FusionFix\WidescreenFix.ixx" />
+    <ClCompile Include="..\source\SplinterCellBlacklist.FusionFix\Window.ixx" />
+    <ClCompile Include="..\source\SplinterCellBlacklist.FusionFix\dllmain.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\data\SplinterCellBlacklist.FusionFix\src\SYSTEM\scripts\SplinterCellBlacklist.FusionFix.ini" />
+    <None Include="..\data\SplinterCellBlacklist.FusionFix\src\SYSTEM\update\Data\ExtractionWaveConfigs\D_Amman.xml" />
+    <None Include="..\data\SplinterCellBlacklist.FusionFix\src\SYSTEM\update\Data\ExtractionWaveConfigs\D_Bratislava.xml" />
+    <None Include="..\data\SplinterCellBlacklist.FusionFix\src\SYSTEM\update\Data\ExtractionWaveConfigs\D_Kigali.xml" />
+    <None Include="..\data\SplinterCellBlacklist.FusionFix\src\SYSTEM\update\Data\ExtractionWaveConfigs\D_Sanaa.xml" />
+    <None Include="..\data\SplinterCellBlacklist.FusionFix\src\SYSTEM\update\Data\ExtractionWaveConfigs\DefaultWaveConfig.xml" />
+    <None Include="..\data\SplinterCellBlacklist.FusionFix\src\SYSTEM\update\Data\ExtractionWaveConfigs\Random\D_Amman.xml" />
+    <None Include="..\data\SplinterCellBlacklist.FusionFix\src\SYSTEM\update\Data\ExtractionWaveConfigs\Random\D_Bratislava.xml" />
+    <None Include="..\data\SplinterCellBlacklist.FusionFix\src\SYSTEM\update\Data\ExtractionWaveConfigs\Random\D_Kigali.xml" />
+    <None Include="..\data\SplinterCellBlacklist.FusionFix\src\SYSTEM\update\Data\ExtractionWaveConfigs\Random\D_Sanaa.xml" />
+    <None Include="..\data\SplinterCellBlacklist.FusionFix\src\SYSTEM\update\Data\ExtractionWaveConfigs\Random\DefaultWaveConfig.xml" />
+    <None Include="..\data\SplinterCellBlacklist.FusionFix\src\SYSTEM\update\difficultyconfiguration.ini" />
+    <None Include="..\data\SplinterCellBlacklist.FusionFix\src\SYSTEM\version.ual" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="..\Resources\VersionInfo.rc" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
