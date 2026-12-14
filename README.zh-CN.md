@@ -17,7 +17,6 @@
 - [仓库结构](#仓库结构)
 - [环境要求](#环境要求)
 - [字体工具](#字体工具)
-- [字幕编辑器](#字幕编辑器)
 - [视频转换](#视频转换)
 - [文本清单](#文本清单)
 - [部署](#部署)
@@ -32,26 +31,22 @@ SCBL/
 ├─ README.zh-CN.md           本文件（简体中文）
 ├─ docs/
 │  ├─ 文本清单.md            .cht 与字幕 UMD 的清单（表格）
-│  ├─ 字幕编辑器使用说明.txt
 │  └─ 视频转换说明.txt
 ├─ script/
 │  ├─ build_font_gfx.py     思源黑体 → Scaleform GFx tag 1005
 │  ├─ font_metrics_report.py 原版 9 套字体参数报告
 │  ├─ check_font_coverage.py 思源对原版码位的覆盖率
 │  ├─ umd_io.py             UMD（EPCK + 线性归档）读写
-│  ├─ subtitle_editor.py    字幕表格编辑器（源码）
 │  ├─ mp4_to_bik.py         MP4 → Bink 1
 │  ├─ bik_to_mp4.py         Bink → MP4
 │  └─ *.bat                 拖放入口
-└─ out/字幕编辑器/
-   └─ SCBL字幕编辑器.exe    独立 EXE（PyInstaller onefile，无控制台）
 ```
 
 ## 环境要求
 
 - Windows 10/11 64 位
 - Python 3.11（3.9+ 亦可）
-- `pip install fonttools`（重建 EXE 另需 `pyinstaller`）
+- `pip install fonttools`
 - [RAD Video Tools](https://www.radgametools.com/bnkdown.htm)（视频转换）
 - [FFmpeg](https://ffmpeg.org/)（视频转换）
 - 游戏文件 + [FusionFix](https://github.com/ThirteenAG/WidescreenFixesPack/releases/tag/scb)
@@ -91,34 +86,6 @@ python script\build_font_gfx.py verify --gfx temp\build\fonts_cht_sc.gfx
 - `font_metrics_report.py`：导出原版 9 套字体 4,734 个码位的逐字符参数
   （advance / bbox / bearing）；
 - `check_font_coverage.py`：检查思源对原版码位的直接覆盖与 fallback 情况。
-
-## 字幕编辑器
-
-`out/字幕编辑器/SCBL字幕编辑器.exe`（约 11.4 MB，PyInstaller onefile + windowed）：
-
-- 双击后选择 `src\SYSTEM\UMDs`，或把文件夹拖到 exe 上；
-- 左侧列出含字幕的 UMD，右侧表格按 `Name / ID / Mood / Text` 编辑；
-- 保存只替换改动过的属性区间，保留 XML 其余字节与其他语言；
-- 回封时重建线性归档并重封 EPCK，支持文本长度变化；
-- 首次保存生成 `.umd.bak`；扫描缓存写在系统临时目录；
-- 不依赖 Python，复制到任意 Windows 10/11 64 位电脑即可运行。
-
-自检：
-
-```powershell
-SCBL字幕编辑器.exe <UMDs 文件夹> --selftest
-```
-
-结果写到同目录 `subtitle_editor_selftest.txt`。
-
-源码 `script/subtitle_editor.py`，依赖 `script/umd_io.py`（EPCK + 线性归档读写）。
-重建：
-
-```powershell
-python -m PyInstaller --noconfirm --clean --onefile --noconsole `
-  --name "SCBL字幕编辑器" --distpath "out/字幕编辑器" `
-  --workpath temp/pyinstaller --specpath temp/pyinstaller script/subtitle_editor.py
-```
 
 ## 视频转换
 

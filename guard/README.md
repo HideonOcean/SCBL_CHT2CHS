@@ -1,21 +1,20 @@
 # SCBLGuard.asi —— 游戏 / FusionFix 的日志与崩溃转储
 
-参考兄弟项目 SCSC 的 `SC1Subtitle.asi` 实现，独立 ASI，由 Ultimate ASI Loader 加载
-（导出 `InitializeASI`），**不修改 FusionFix 源码、不 hook 游戏代码**。
+参考兄弟项目 SCSC 的 `SC1Subtitle.asi`，**单个 ASI**，由 Ultimate ASI Loader
+加载（导出 `InitializeASI`），不修改 FusionFix、不 hook 游戏代码。
 
 ## 组成
 
 | 文件 | 作用 |
 | --- | --- |
-| `bin/SCBLGuard.asi` | 主插件（158,208 B，x86，静态 CRT） |
-| `bin/SCBLDump.exe` | 独立转储助手（在异常上下文外调用 dbghelp） |
-| `bin/host.exe` | 冒烟宿主：`LoadLibrary` + `InitializeASI`，可选 `--crash` |
-| `src/` | 源码与 `build.bat`、默认 `SCBLGuard.ini` |
+| `SCBLGuard.asi` | 唯一必需文件（约 150 KB，x86，静态 CRT） |
+| `SCBLGuard.ini` | **可选**：`log=1`、`dmp=1`、`expect_sha256=...`；缺失时用默认值 |
+| `host.exe` | 仅开发冒烟用，不随发布包分发 |
 
 ## 安装
 
-把 `SCBLGuard.asi`、`SCBLDump.exe`、`SCBLGuard.ini` 放到
-`src\SYSTEM\scripts\`（与 `SplinterCellBlacklist.FusionFix.asi` 同目录）。
+把 `SCBLGuard.asi` 放到 `src\SYSTEM\scripts\`（与 FusionFix 的 ASI 同目录）即可。
+不需要额外的 exe 或配置文件。
 
 首次加载后生成：
 
@@ -26,7 +25,21 @@ scripts\SCBLGuard\dump\
   crash_YYYYMMDD_HHMMSS.dmp     MiniDump（0x1 = Normal|WithDataSegs）
 ```
 
-## 配置（SCBLGuard.ini）
+## 转储实现（单 ASI 的关键）
+
+在异常过滤器里直接把栈上的 `EXCEPTION_POINTERS` 交给 `MiniDumpWriteDump`
+会返回 `ERROR_PARTIAL_COPY`（0x8007012B），dmp 为 0 字节。
+
+修复：先把 `EXCEPTION_RECORD` 与 `CONTEXT` 复制到静态区，构造新的
+`EXCEPTION_POINTERS` / `MINIDUMP_EXCEPTION_INFORMATION` 再传入。
+实测单 ASI 可直接生成 380 KB 左右的 dmp，**不再需要外部转储助手**。
+
+- `SetUnhandledExceptionFilter` 链式接管：先写自己的转储，再把异常交还上一个；
+- dbghelp 在 `InitializeASI`（正常上下文）里加载；
+- busy 标志 + `__try/__except` 防递归；
+- 启动日志会尝试读取 `update\data\Localization\Maps\hits.log` 的尾部写入崩溃报告。
+
+## 可选配置（SCBLGuard.ini）
 
 ```ini
 log=1          ; 0 关闭日志
@@ -34,21 +47,12 @@ dmp=1          ; 0 关闭崩溃转储
 ; expect_sha256=<FusionFix ASI 的 SHA-256>，不匹配时日志告警
 ```
 
-## 行为
-
-- `SetUnhandledExceptionFilter` 链式接管：先写自己的转储，再把异常交还上一个处理器；
-- dbghelp 在 `InitializeASI`（正常上下文）里加载；
-- 崩溃时由 `SCBLDump.exe` 在独立进程里写 dmp，避免异常上下文导致
-  `ERROR_PARTIAL_COPY`（实测 in-process 会失败，外部助手成功）；
-- busy 标志 + `__try/__except` 防递归；
-- 启动日志会尝试读取 `update\data\Localization\Maps\hits.log` 的尾部写入崩溃报告。
-
 ## 冒烟结果
 
 | 用例 | 结果 |
 | --- | --- |
-| `host.exe SCBLGuard.asi` | `InitializeASI ok`，日志 6 行，`minidump=yes` |
-| `host.exe SCBLGuard.asi --crash` | `crash_*.txt` 782 B + `crash_*.dmp` 337,292 B |
+| 仅 `SCBLGuard.asi`（无 ini/exe）`host.exe SCBLGuard.asi` | `InitializeASI ok`，日志正常 |
+| 同上 `--crash` | `crash_*.txt` 805 B + `crash_*.dmp` 382,603 B |
 
 ## 编译
 
@@ -56,4 +60,4 @@ dmp=1          ; 0 关闭崩溃转储
 tool\SCBLGuard\build.bat
 ```
 
-MSVC x86，`/MT /O2 /utf-8`；产物 `SCBLGuard.asi`、`SCBLDump.exe`、`host.exe`。
+MSVC x86，`/MT /O2 /utf-8`；产物 `SCBLGuard.asi`（另编 `host.exe` 用于冒烟）。

@@ -263,32 +263,37 @@ static void WriteCrashText(const char* path, EXCEPTION_POINTERS* ep)
     fclose(f);
 }
 
-static bool DumpViaHelper(const char* dmpPath, DWORD flags)
+// 把异常上下文复制到堆/静态区后再交给 dbghelp：
+// 直接传崩溃线程栈上的 EXCEPTION_POINTERS 会触发 ERROR_PARTIAL_COPY。
+static bool DumpWithCopiedContext(const char* dmpPath, DWORD flags, EXCEPTION_POINTERS* ep)
 {
-    wchar_t exe[MAX_PATH] = {};
-    _snwprintf_s(exe, _TRUNCATE, L"%s\\SCBLDump.exe", SelfDir().c_str());
-    if (GetFileAttributesW(exe) == INVALID_FILE_ATTRIBUTES)
+    if (!g_pfnMiniDump)
         return false;
+    static EXCEPTION_RECORD record;
+    static CONTEXT context;
+    EXCEPTION_POINTERS copy{};
+    MINIDUMP_EXCEPTION_INFORMATION info{};
+    if (ep && ep->ExceptionRecord)
+    {
+        record = *ep->ExceptionRecord;
+        copy.ExceptionRecord = &record;
+    }
+    if (ep && ep->ContextRecord)
+    {
+        context = *ep->ContextRecord;
+        copy.ContextRecord = &context;
+    }
+    info.ThreadId = GetCurrentThreadId();
+    info.ExceptionPointers = &copy;
+    info.ClientPointers = FALSE;
 
-    wchar_t wideDmp[MAX_PATH] = {};
-    MultiByteToWideChar(CP_ACP, 0, dmpPath, -1, wideDmp, MAX_PATH - 1);
-
-    wchar_t cmd[MAX_PATH * 3] = {};
-    _snwprintf_s(cmd, _TRUNCATE, L"\"%s\" %lu \"%s\" %lu",
-                 exe, (unsigned long)GetCurrentProcessId(), wideDmp, (unsigned long)flags);
-
-    STARTUPINFOW si = { sizeof(si) };
-    PROCESS_INFORMATION pi = {};
-    if (!CreateProcessW(nullptr, cmd, nullptr, nullptr, FALSE, CREATE_NO_WINDOW,
-                        nullptr, nullptr, &si, &pi))
+    HANDLE h = CreateFileA(dmpPath, GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, 0, nullptr);
+    if (h == INVALID_HANDLE_VALUE)
         return false;
-    const DWORD wait = WaitForSingleObject(pi.hProcess, 20000);
-    DWORD code = 1;
-    if (wait == WAIT_OBJECT_0)
-        GetExitCodeProcess(pi.hProcess, &code);
-    CloseHandle(pi.hProcess);
-    CloseHandle(pi.hThread);
-    return wait == WAIT_OBJECT_0 && code == 0;
+    const BOOL ok = g_pfnMiniDump(GetCurrentProcess(), GetCurrentProcessId(), h,
+                                  (MINIDUMP_TYPE)flags, &info, nullptr, nullptr);
+    CloseHandle(h);
+    return ok != FALSE;
 }
 
 static void CrashHandle(EXCEPTION_POINTERS* ep)
@@ -305,7 +310,7 @@ static void CrashHandle(EXCEPTION_POINTERS* ep)
     __try
     {
         WriteCrashText(txt, ep);
-        bool dumped = DumpViaHelper(dmp, 0x1);
+        bool dumped = DumpWithCopiedContext(dmp, 0x1, ep);
         DWORD err = GetLastError();
         if (!dumped && g_pfnMiniDump)
         {

@@ -20,7 +20,6 @@ It does **not** include the game, original UMD archives, fonts or video files.
 - [Repository layout](#repository-layout)
 - [Requirements](#requirements)
 - [Font tooling](#font-tooling)
-- [Subtitle editor](#subtitle-editor)
 - [Video conversion](#video-conversion)
 - [Text manifest](#text-manifest)
 - [Deployment](#deployment)
@@ -35,26 +34,22 @@ SCBL/
 ├─ README.zh-CN.md           (Chinese)
 ├─ docs/
 │  ├─ 文本清单.md             text manifest (.cht + subtitle UMD tables)
-│  ├─ 字幕编辑器使用说明.txt   subtitle editor notes (Chinese)
 │  └─ 视频转换说明.txt         video conversion notes (Chinese)
 ├─ script/
 │  ├─ build_font_gfx.py      Source Han Sans → Scaleform GFx tag 1005
 │  ├─ font_metrics_report.py per-glyph metrics of the 9 original fonts
 │  ├─ check_font_coverage.py Source Han coverage of original code points
 │  ├─ umd_io.py              UMD (EPCK + linear archive) reader/writer
-│  ├─ subtitle_editor.py     subtitle table editor (source)
 │  ├─ mp4_to_bik.py          MP4 → Bink 1
 │  ├─ bik_to_mp4.py          Bink → MP4
 │  └─ *.bat                  drag-and-drop launchers
-└─ out/字幕编辑器/
-   └─ SCBL字幕编辑器.exe      standalone EXE (PyInstaller onefile, no console)
 ```
 
 ## Requirements
 
 - Windows 10/11 64-bit
 - Python 3.11 (3.9+ also works)
-- `pip install fonttools` (add `pyinstaller` to rebuild the EXE)
+- `pip install fonttools`
 - [RAD Video Tools](https://www.radgametools.com/bnkdown.htm) for video conversion
 - [FFmpeg](https://ffmpeg.org/) for video conversion
 - Game files + [FusionFix](https://github.com/ThirteenAG/WidescreenFixesPack/releases/tag/scb)
@@ -101,37 +96,6 @@ Companion tools:
   for the 4,734 code points of the 9 original fonts;
 - `check_font_coverage.py`: checks direct Source Han coverage and fallbacks for
   the original code points.
-
-## Subtitle editor
-
-`out/字幕编辑器/SCBL字幕编辑器.exe` (~11.4 MB, PyInstaller onefile + windowed):
-
-- Double-click and pick `src\SYSTEM\UMDs`, or drop the folder onto the EXE;
-- The left pane lists UMDs containing subtitles; the right pane edits
-  `Name / ID / Mood / Text` in a table;
-- Saving replaces only the changed attribute spans, preserving the rest of the
-  XML and other languages;
-- Repacks the linear archive and re-wraps the EPCK container, supporting text
-  length changes;
-- The first save creates `.umd.bak`; the scan cache lives in the system temp dir;
-- No Python needed — copy it to any Windows 10/11 64-bit machine.
-
-Self-test:
-
-```powershell
-SCBL字幕编辑器.exe <UMDs folder> --selftest
-```
-
-The result is written to `subtitle_editor_selftest.txt` next to the EXE.
-
-Source: `script/subtitle_editor.py`, which depends on `script/umd_io.py`
-(EPCK + linear archive I/O). Rebuild with:
-
-```powershell
-python -m PyInstaller --noconfirm --clean --onefile --noconsole `
-  --name "SCBL字幕编辑器" --distpath "out/字幕编辑器" `
-  --workpath temp/pyinstaller --specpath temp/pyinstaller script/subtitle_editor.py
-```
 
 ## Video conversion
 
