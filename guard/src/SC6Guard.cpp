@@ -1,12 +1,12 @@
-// SCBLGuard.asi —— 游戏/FusionFix 的日志与崩溃转储
+// SC6Guard.asi —— 游戏/FusionFix 的日志与崩溃转储
 //
 // 由 Ultimate ASI Loader 加载（导出 InitializeASI），不修改 FusionFix 源码。
 //
 //   scripts\
-//     SCBLGuard.asi
-//     SCBLGuard.ini        log=1 dmp=1 expect_sha256=<可选>
+//     SC6Guard.asi
+//     SC6Guard.ini        log=1 dmp=1 expect_sha256=<可选>
 //     dump\
-//       SCBLGuard.log      启动、环境、FusionFix 校验、模块
+//       SC6Guard.log      启动、环境、FusionFix 校验、模块
 //       crash_YYYYMMDD_HHMMSS.txt
 //       crash_YYYYMMDD_HHMMSS.dmp
 //
@@ -29,8 +29,8 @@
 #pragma comment(lib, "dbghelp.lib")
 #pragma comment(lib, "bcrypt.lib")
 
-#ifndef SCBLGUARD_VERSION
-#define SCBLGUARD_VERSION "1.0"
+#ifndef SC6GUARD_VERSION
+#define SC6GUARD_VERSION "1.0"
 #endif
 
 static HMODULE g_self = nullptr;
@@ -82,7 +82,7 @@ static void LogOpenLocked()
     if (g_log || !g_logEnabled)
         return;
     char path[MAX_PATH];
-    _snprintf_s(path, sizeof(path), _TRUNCATE, "%s\\SCBLGuard.log", g_dumpDirA);
+    _snprintf_s(path, sizeof(path), _TRUNCATE, "%s\\SC6Guard.log", g_dumpDirA);
     fopen_s(&g_log, path, "a");
 }
 
@@ -175,7 +175,7 @@ static void Trim(char* s)
 
 static void LoadConfig(const std::wstring& dir)
 {
-    const std::wstring path = dir + L"\\SCBLGuard.ini";
+    const std::wstring path = dir + L"\\SC6Guard.ini";
     FILE* f = nullptr;
     if (_wfopen_s(&f, path.c_str(), L"r") != 0 || !f)
         return;
@@ -225,7 +225,7 @@ static void WriteCrashText(const char* path, EXCEPTION_POINTERS* ep)
     FILE* f = nullptr;
     if (fopen_s(&f, path, "w") != 0 || !f)
         return;
-    fprintf(f, "=== SCBLGuard crash report ===\n");
+    fprintf(f, "=== SC6Guard crash report ===\n");
     if (ep && ep->ExceptionRecord)
     {
         const auto* er = ep->ExceptionRecord;
@@ -378,7 +378,7 @@ static LONG WINAPI CrashFilter(EXCEPTION_POINTERS* ep)
 
 static void LogEnvironment()
 {
-    Log("SCBLGuard v%s, asi=%p, dir=%s", SCBLGUARD_VERSION, (void*)g_self, g_dumpDirA);
+    Log("SC6Guard v%s, asi=%p, dir=%s", SC6GUARD_VERSION, (void*)g_self, g_dumpDirA);
     Log("exe dir=%s", g_exeDirA);
     Log("config: log=%d dmp=%d", g_logEnabled, g_dumpEnabled);
 
@@ -426,7 +426,7 @@ static void DoInit()
     ToAnsi(exeDir, g_exeDirA, sizeof(g_exeDirA));
 
     LoadConfig(selfDir);
-    Log("=== SCBLGuard start ===");
+    Log("=== SC6Guard start ===");
     LogEnvironment();
 
     if (g_dumpEnabled)

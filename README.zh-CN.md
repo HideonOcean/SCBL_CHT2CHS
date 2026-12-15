@@ -30,9 +30,10 @@ SCBL/
 ├─ README.md                 English
 ├─ README.zh-CN.md           本文件（简体中文）
 ├─ fusionfix/               官方 release 备份 + 补丁版构建
-├─ guard/                   SCBLGuard.asi（日志 / 崩溃转储）
+├─ guard/                   SC6Guard.asi（日志 / 崩溃转储）
 ├─ docs/
 │  ├─ 文本清单.md            .cht 与字幕 UMD 的清单（表格）
+│  ├─ 字体度量分析.md        原版拉丁/繁体度量与思源归一化推导
 │  └─ 视频转换说明.txt
 ├─ script/
 │  ├─ build_font_gfx.py     思源黑体 → Scaleform GFx tag 1005
@@ -64,7 +65,7 @@ SCBL/
 原版 `fonts_cht.gfx` 是 Scaleform GFx `DefineCompactedFont`（tag 1005）矢量字体，
 名称 `DFPHeiMediumB5`、nominal 256、CJK advance 191、字面中位 176×173。
 
-`build_font_gfx.py` 用思源黑体 SC 400 重建汉字，并按原版 CJK 度量归一化；
+`build_font_gfx.py` 用思源黑体 SC 360 重建汉字，并按原版 CJK 度量归一化；
 拉丁/数字/符号**逐字节保留原字形数据块**，避免破坏块内 contour reference。
 
 ```powershell
@@ -73,14 +74,17 @@ python script\build_font_gfx.py build-mixed `
   --template package\font\fonts_cht.gfx `
   --converted-umd temp\build\loc-cht.umd `
   --extra-text temp\build\dialogue_chars.txt `
-  --out temp\build\fonts_cht_sc.gfx --weight 400
+  --out temp\build\fonts_cht_sc.gfx --weight 360
 
 python script\build_font_gfx.py verify --gfx temp\build\fonts_cht_sc.gfx
 ```
 
 - GFx 字形坐标 **Y 向下**，`GlobalOffset` 相对字体容器起点（含 `name\0` 头）；
 - 汉字新字形追加在原字形块之后，文件比纯重建大约多 0.64 MB；
-- 生成结果 3,800,018 B / 3,489 字形，CJK 中位 `xmin/xmax=7/183`、`top/bottom=171/2`。
+- 生成结果 3,800,018 B / 3,489 字形，CJK 中位 `xmin/xmax=7/183`、`top/bottom=171/2`；
+- 字重：原版汉字高 ≈ 拉丁大写高 ×1.012，思源天然是 ×1.254，故按墨迹中位框
+  归一（缩到 176×173、下移约 13）；笔画以 **350~360** 最接近原版，400 偏粗约 10%。
+  推导与逐项数据见 [`docs/字体度量分析.md`](docs/字体度量分析.md)。
 
 配套工具：
 

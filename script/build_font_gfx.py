@@ -41,7 +41,7 @@ Autodesk Scaleform GFx SDK 自带：
       --template package\font\fonts_cht.gfx ^
       --text-dir temp\build\loc_cht_files\Localization ^
       --out temp\build\fonts_cht_sc.gfx ^
-      --weight 400 ^
+      --weight 360 ^
       --report temp\build\fonts_cht_sc.report.json
 
     # 2) 校验生成的 GFX

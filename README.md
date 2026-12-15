@@ -33,9 +33,10 @@ SCBL/
 ├─ README.md                 (this file, English)
 ├─ README.zh-CN.md           (Chinese)
 ├─ fusionfix/               official release backup + patched build
-├─ guard/                   SCBLGuard.asi (log / crash dump)
+├─ guard/                   SC6Guard.asi (log / crash dump)
 ├─ docs/
 │  ├─ 文本清单.md             text manifest (.cht + subtitle UMD tables)
+│  ├─ 字体度量分析.md         font metrics of the original fonts (Chinese)
 │  └─ 视频转换说明.txt         video conversion notes (Chinese)
 ├─ script/
 │  ├─ build_font_gfx.py      Source Han Sans → Scaleform GFx tag 1005
@@ -68,7 +69,7 @@ The original `fonts_cht.gfx` is a Scaleform GFx `DefineCompactedFont` (tag 1005)
 vector font: name `DFPHeiMediumB5`, nominal 256, CJK advance 191,
 median glyph box 176×173.
 
-`build_font_gfx.py` rebuilds the Han glyphs from Source Han Sans SC 400 and
+`build_font_gfx.py` rebuilds the Han glyphs from Source Han Sans SC 360 and
 normalizes them to the original CJK metrics. Latin letters, digits and symbols
 reuse the **original glyph data block byte-for-byte**, so in-block contour
 references stay valid.
@@ -79,7 +80,7 @@ python script\build_font_gfx.py build-mixed `
   --template package\font\fonts_cht.gfx `
   --converted-umd temp\build\loc-cht.umd `
   --extra-text temp\build\dialogue_chars.txt `
-  --out temp\build\fonts_cht_sc.gfx --weight 400
+  --out temp\build\fonts_cht_sc.gfx --weight 360
 
 python script\build_font_gfx.py verify --gfx temp\build\fonts_cht_sc.gfx
 ```
@@ -90,6 +91,11 @@ python script\build_font_gfx.py verify --gfx temp\build\fonts_cht_sc.gfx
   0.64 MB larger than a full rebuild.
 - Result: 3,800,018 B / 3,489 glyphs, CJK median `xmin/xmax=7/183`,
   `top/bottom=171/2`.
+- Weight: the original Han ink height is **1.012× the Latin cap height**, while
+  Source Han Sans is natively 1.254×; glyphs are therefore fitted to the median
+  ink box (176×173, shifted down ~13 units) and **wght 350–360** matches the
+  original stroke thickness (400 is ~10% heavier). Full derivation:
+  [`docs/字体度量分析.md`](docs/字体度量分析.md) (Chinese).
 
 Companion tools:
 
