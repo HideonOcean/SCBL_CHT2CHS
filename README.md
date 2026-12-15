@@ -135,6 +135,7 @@ Full tables: [`docs/文本清单.md`](docs/文本清单.md) (Chinese).
 | --- | --- | ---: |
 | UI text | `Localization\Loc_*.cht` inside `loc-cht.umd` | 14 (10 changed) |
 | Subtitle entries | `tempconversationcht.xml` / `tempmapcht.xml` inside UMDs | 260 UMDs / 273 entries |
+| Loose subtitles | `update\Localization\Subtitles\<UMD>\<entry>.xml` | 260 dirs / 273 files |
 | Subtitle lines | `<Local Version="Chinese Traditional" Text>` | 130,917 |
 
 ## Deployment
@@ -149,6 +150,9 @@ Full tables: [`docs/文本清单.md`](docs/文本清单.md) (Chinese).
 
 Notes:
 
+- There is a single package, `out\CHS` (loose-subtitle baseline with the patched
+  FusionFix and `SC6Guard.asi`). Whole-UMD subtitle archives and the
+  `编辑源/Dialogue_Text` copy are no longer shipped: the loose XML is the edit source;
 - The Ultimate ASI Loader must be **`dinput8.dll`**; the `version.dll` form does
   not load the ASI and the `update` folder is ignored;
 - Do not overwrite the original UMDs (`loc-cht.umd`, `dynamicwin.umd`, `UMDs\*.umd`);

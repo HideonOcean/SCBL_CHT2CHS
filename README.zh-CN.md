@@ -120,6 +120,7 @@ python script\bik_to_mp4.py SC6_Disclaimer.bik --out SC6_Disclaimer.mp4
 | --- | --- | ---: |
 | 界面文本 | `loc-cht.umd` 内 `Localization\Loc_*.cht` | 14 个（10 个有改动） |
 | 字幕条目 | UMD 内 `tempconversationcht.xml` / `tempmapcht.xml` | 260 个 UMD / 273 个条目 |
+| 松散字幕 | `update\Localization\Subtitles\<UMD 名>\<条目>.xml` | 260 个目录 / 273 个文件 |
 | 字幕条数 | `<Local Version="Chinese Traditional" Text>` | 130,917 条 |
 
 ## 部署
@@ -133,6 +134,8 @@ python script\bik_to_mp4.py SC6_Disclaimer.bik --out SC6_Disclaimer.mp4
 
 注意：
 
+- 发布包只有一个：`out\CHS`（松散字幕基线，含补丁版 FusionFix 与 `SC6Guard.asi`）；
+  不再分发整包 UMD，也没有 `编辑源/Dialogue_Text`——松散 XML 本身就是编辑源；
 - Ultimate ASI Loader 必须是 **`dinput8.dll`**，`version.dll` 形式不加载 ASI；
 - 不要覆盖游戏原始 UMD（`loc-cht.umd`、`dynamicwin.umd`、`UMDs\*.umd`）；
 - 视频只能直接替换 `data\Videos\cht\SC6_Disclaimer.bik`，update 覆盖不到。
